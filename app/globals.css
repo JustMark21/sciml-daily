@@ -30,3 +30,11 @@ body {
 ::-webkit-scrollbar {
   display: none;
 }
+
+/* Inline PDF preview: iOS Safari's embedded PDF renderer needs its own
+   scroll context (and momentum scrolling explicitly re-enabled) or it
+   clips to the first page instead of scrolling through the document. */
+.pdf-scroll-container {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}

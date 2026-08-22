@@ -73,7 +73,10 @@ export async function fetchArxivFeed(): Promise<ArxivPaper[]> {
       published: entry.published,
       updated: entry.updated,
       primaryCategory,
-      pdfUrl: pdfLink?.['@_href'] ?? `https://arxiv.org/pdf/${arxivId}`,
+      // Explicit ".pdf" suffix (rather than the extension-less arXiv abs-style
+      // URL) matters here: it's what lets the browser infer a filename/mime
+      // type for the "Download PDF" action and the <a download> fallback.
+      pdfUrl: pdfLink?.['@_href'] ?? `https://arxiv.org/pdf/${arxivId}.pdf`,
       absUrl: `https://arxiv.org/abs/${arxivId}`,
     };
   });
